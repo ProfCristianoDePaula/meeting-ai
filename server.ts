@@ -1,28 +1,28 @@
 import 'dotenv/config';
 import http from 'http';
-import express, { Request, Response, NextFunction } from 'express';
+import express, { type Request, type Response, type NextFunction } from 'express';
 import path from 'path';
 import fs from 'fs';
 import { fileURLToPath } from 'url';
 import multer from 'multer';
 import { WebSocketServer, WebSocket } from 'ws';
 import {
-  Content,
-  FunctionDeclaration,
+  type Content,
+  type FunctionDeclaration,
   GoogleGenAI,
-  LiveServerMessage,
+  type LiveServerMessage,
   Modality,
-  Part,
+  type Part,
   Type,
 } from '@google/genai';
 import {
   DEFAULT_TRANSCRIPTION_MODEL,
   getProviderDescriptor,
   TRANSCRIPTION_PROVIDER_CATALOG,
-  TranscriptionProviderId,
-  TranscriptionProviderRuntimeState,
-  TranscriptionProviderStatus,
-} from './src/models/transcription';
+  type TranscriptionProviderId,
+  type TranscriptionProviderRuntimeState,
+  type TranscriptionProviderStatus,
+} from './src/models/transcription.ts';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
